@@ -1,0 +1,1124 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MavLinkSharp</name>
+    </assembly>
+    <members>
+        <member name="T:MavLinkSharp.Crc">
+            <summary>
+            Implements the CRC-16/MCRF4XX a.k.a used for MAVLink checksum.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Crc.Seed">
+            <summary>
+            The initial seed for the CRC-16 calculation.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.Crc.Accumulate(System.Byte,System.UInt16)">
+            <summary>
+            Accumulates the CRC-16 value for a single byte.
+            </summary>
+            <param name="b">The byte to accumulate.</param>
+            <param name="crc">The current CRC value.</param>
+            <returns>The new accumulated CRC value.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Crc.Calculate(System.ReadOnlySpan{System.Byte})">
+            <summary>
+            Calculates the CRC-16 value for a span of bytes using table-based optimization.
+            </summary>
+            <param name="bytes">The span of bytes to calculate the CRC for.</param>
+            <returns>The final CRC-16 checksum.</returns>
+        </member>
+        <member name="T:MavLinkSharp.Deprecated">
+            <summary>
+            <![CDATA[Represents the <deprecated> tag within a MAVLink XML dialect file, 
+            providing information about a deprecated message or enum.]]>
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Deprecated.Since">
+            <summary>
+            Year/month when deprecation started. Format: YYYY-MM.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Deprecated.ReplacedBy">
+            <summary>
+            The name of entity that supersedes this item.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Deprecated.Description">
+            <summary>
+            Deprecation description string (tag body).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Deprecated.TagBody">
+            <summary>
+            Deprecated description string (tag body).
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Entry">
+            <summary>
+            <![CDATA[Represents an <entry> tag within a MAVLink <enum>, defining a single value within that enumeration.]]>
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Entry.Wip">
+            <summary>
+            A tag indicating that the entry is a "work in progress" (optional).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Entry.Deprecated">
+            <summary>
+            A tag indicating that the entry is deprecated (optional).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Entry.Name">
+            <summary>
+            The name of the entry value (mandatory). This is a string of capitalized, underscore-separated words.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Entry.Value">
+            <summary>
+            The value for the entry (mandatory).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Entry.Description">
+            <summary>
+            A string describing the purpose of the enumeration (optional).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Entry.Params">
+            <summary>
+            Up to 7 parameter tags, numbered using an index attribute (optional).
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Enum">
+            <summary>
+            <![CDATA[Represents an <enum> tag within a MAVLink XML dialect, defining a named enumeration of values.]]>
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Enum.Name">
+            <summary>
+            The name of the enumeration (mandatory). This is a string of capitalized, underscore-separated words.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Enum.Bitmask">
+            <summary>
+            Indicates the value is a flag.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Enum.Description">
+            <summary>
+            A string describing the purpose of the enumeration (optional).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Enum.Entries">
+            <summary>
+            zero or more entries (optional).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Enum.Deprecated">
+            <summary>
+            A tag indicating that the enumeration is deprecated (optional).
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Enums.DialectType">
+            <summary>
+            Represents the MAVLink dialects included in the project.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.All">
+            <summary>
+            The 'all.xml' dialect, which includes all other dialects.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Ardupilotmega">
+            <summary>
+            The 'ardupilotmega.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.ASLUAV">
+            <summary>
+            The 'ASLUAV.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.AVSSUAS">
+            <summary>
+            The 'AVSSUAS.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Common">
+            <summary>
+            The 'common.xml' dialect, containing standard MAVLink messages.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Cubepilot">
+            <summary>
+            The 'cubepilot.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Development">
+            <summary>
+            The 'development.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Icarous">
+            <summary>
+            The 'icarous.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Matrixpilot">
+            <summary>
+            The 'matrixpilot.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Minimal">
+            <summary>
+            The 'minimal.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Paparazzi">
+            <summary>
+            The 'paparazzi.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.PythonArrayTest">
+            <summary>
+            The 'python_array_test.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Standard">
+            <summary>
+            The 'standard.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Storm32">
+            <summary>
+            The 'storm32.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Test">
+            <summary>
+            The 'test.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.Ualberta">
+            <summary>
+            The 'ualberta.xml' dialect.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.DialectType.UAvionix">
+            <summary>
+            The 'uAvionix.xml' dialect.
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Enums.ErrorReason">
+            <summary>
+            Specifies the possible reasons why a MAVLink frame parsing operation might fail.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.None">
+            <summary>
+            No error occurred. Parsing was successful.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.StartMarkerNotFound">
+            <summary>
+            The start marker (0xFE for MAVLink 1, 0xFD for MAVLink 2) was not found at the expected position.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.BadChecksum">
+            <summary>
+            The calculated checksum does not match the checksum in the MAVLink frame.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.FrameTooShort">
+            <summary>
+            The MAVLink frame is shorter than the minimum expected length for its protocol version.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.FrameTooLong">
+            <summary>
+            The MAVLink frame is longer than the maximum expected length for its protocol version.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.MessageNotFound">
+            <summary>
+            The message ID found in the frame does not correspond to any known message in the loaded dialects.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.MessageExcluded">
+            <summary>
+            The message was found in the dialects, but it has been explicitly excluded from parsing.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.PayloadLengthInvalid">
+            <summary>
+            The payload length specified in the frame header is invalid or inconsistent with the message definition.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.FrameHasNoChecksum">
+            <summary>
+            The frame's length indicates it should contain a checksum, but it does not.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Enums.ErrorReason.SignatureLengthInvalid">
+            <summary>
+            The signature length in a MAVLink 2 frame is invalid.
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Extensions">
+            <summary>
+            <![CDATA[Represents the self-closing <extensions/> tag within a MAVLink message definition.
+            This tag indicates that all subsequent <field> definitions in the message are MAVLink 2 extension fields.]]>
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Field">
+            <summary>
+            Represents a single data field within a MAVLink message, as defined in the XML dialect.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Type">
+            <summary>
+            Size of the data required to store/represent the data type.
+            </summary>
+            <remarks>Fields can be signed/unsigned integers of size 8, 16, 32, 64 bits ({u)int8_t, (u)int16_t, (u)int32_t, (u)int64_t), single/double precision IEEE754 floating point numbers. They can also be arrays of the other types - e.g. uint16_t[10]</remarks>
+        </member>
+        <member name="P:MavLinkSharp.Field.Name">
+            <summary>
+            Name of the field (used in code).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Enum">
+            <summary>
+            Name of an enumeration defining possible values of the field (e.g. MAV_BATTERY_CHARGE_STATE).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Units">
+            <summary>
+            The units for message fields that take numeric values (not enumerations). These are defined in the schema (search on name="SI_Unit")
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Display">
+            <summary>
+            This should be set as display="bitmask" for bitmask fields (hint to ground station that enumeration values must be displayed as checkboxes).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.PrintFormat">
+            <summary>
+            The format string used for displaying the field value (e.g., in a UI).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Default">
+            <summary>
+            The default value for the field.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Instance">
+            <summary>
+            If true, this indicates that the message contains the information for a particular sensor or battery (e.g. Battery 1, Battery 2, etc.) and that this field indicates which sensor. Default is false.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Invalid">
+            <summary>
+            Specifies a value that can be set on a field to indicate that the data is invalid: the recipient should ignore the field if it has this value. For example, BATTERY_STATUS.current_battery specifies invalid="-1", so a battery that does not measure supplied current should set BATTERY_STATUS.current_battery to -1.
+            </summary>
+            <remarks>Where possible the value that indicates the field is invalid should be selected to outside the expected/valid range of the field (0 is preferred if it is not an acceptable value for the field). For integers we usually select the largest possible value (i.e. UINT16_MAX, INT16_MAX, UINT8_MAX, UINT8_MAX). For floats we usually select invalid="NaN".</remarks>
+        </member>
+        <member name="P:MavLinkSharp.Field.Extended">
+            <summary>
+            Used to indicate that the field applies to MAVLink 2 only.
+            </summary>
+            <remarks><![CDATA[Should be used for MAVLink 1 messages only (id < 256) that have been extended in MAVLink 2.]]></remarks>
+            <remarks>This was NOT part of schema and was added to have the indicator on the field itself.</remarks>
+        </member>
+        <member name="P:MavLinkSharp.Field.TagBody">
+            <summary>
+            Field description string (tag body).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.DataType">
+            <summary>
+            Standard CSharp data type based on the Type attribute.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Ordinal">
+            <summary>
+            Field position in the payload based on the Type attribute.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Length">
+            <summary>
+            Field length in bytes.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.Offset">
+            <summary>
+            Field position in the payload bytes.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.ArrayLength">
+            <summary>
+            Element count if referred by an array.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Field.ElementType">
+            <summary>
+            Element data type if referred by an array.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.Field.SetDataType">
+            <summary>
+            Sets the field data type based on the Type attribute.
+            </summary>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:MavLinkSharp.Field.SetLength">
+            <summary>
+            Sets the field length based on the Type attribute.
+            </summary>
+            <remarks>Fields can be signed/unsigned integers of size 8, 16, 32, 64 bits
+            (u)int8_t, (u)int16_t, (u)int32_t, (u)int64_t), single/double precision 
+            IEEE754 floating point numbers. They can also be arrays of the other 
+            types - e.g. uint16_t[10].</remarks>
+        </member>
+        <member name="M:MavLinkSharp.Field.SetOrdinal">
+            <summary>
+            Sets the internal ordinal (byte-size based order) of the field for parsing purposes.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.Field.GetValue(System.ReadOnlySpan{System.Byte}@)">
+            <summary>
+            Reads the field's value (or array of values) from the provided <see cref="T:System.ReadOnlySpan`1"/>.
+            </summary>
+            <param name="span">The <see cref="T:System.ReadOnlySpan`1"/> to read the field data from.</param>
+            <returns>The deserialized value of the field, or an array of values if the field is an array type.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Field.SetValue(System.Span{System.Byte},System.Object)">
+            <summary>
+            Sets the value of the field into the provided byte span.
+            Handles both scalar and array types, including automatic type conversion.
+            </summary>
+            <param name="span">The destination span where the field data will be written.</param>
+            <param name="value">The value to set (can be a numeric type or an array of numeric types/chars).</param>
+        </member>
+        <member name="M:MavLinkSharp.Field.WriteValue(System.Span{System.Byte},System.Type,System.Object)">
+            <summary>
+            Writes a single numeric or character value into the provided byte span.
+            Handles automatic type conversion from the source object.
+            </summary>
+            <param name="span">The destination span.</param>
+            <param name="type">The target MAVLink data type.</param>
+            <param name="value">The value to write.</param>
+        </member>
+        <member name="T:MavLinkSharp.Frame">
+            <summary>
+            Represents a single, parsed MAVLink message frame.
+            This class contains the raw data from the wire and the decoded payload fields.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.StartMarker">
+            <summary>
+            Protocol start marker.
+            For MAVLink 1, this is 0xFE. For MAVLink 2, this is 0xFD.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.PayloadLength">
+            <summary>
+            Length of the payload.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.IncompatibilityFlags">
+            <summary>
+            MAVLink 2 incompatibility flags. If null, the frame is MAVLink 1.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.CompatibilityFlags">
+            <summary>
+            MAVLink 2 compatibility flags. If null, the frame is MAVLink 1.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.PacketSequence">
+            <summary>
+            Sequence of the packet.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.SystemId">
+            <summary>
+            ID of the sending system.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.ComponentId">
+            <summary>
+            ID of the sending component.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.MessageId">
+            <summary>
+            ID of the message.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.Message">
+            <summary>
+            The message metadata associated with this frame.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.Payload">
+            <summary>
+            The raw message payload.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.Checksum">
+            <summary>
+            Checksum of the frame.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.Signature">
+            <summary>
+            MAVLink 2 signature for signing packets. If null, the frame is not signed.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.Context">
+            <summary>
+            The dialect context to use for parsing and message metadata.
+            Defaults to <see cref="P:MavLinkSharp.MavLinkContext.Default"/>.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.HasSignature">
+            <summary>
+            Indicates whether the frame includes a signature.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.PacketLength">
+            <summary>
+            Gets the total length of the packet in bytes.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.Timestamp">
+            <summary>
+            The UTC timestamp when the frame object was created.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.Fields">
+            <summary>
+            A dictionary holding the decoded payload fields as key-value pairs (field name and value).
+            The fields are lazily decoded when this property is first accessed.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Frame.ErrorReason">
+            <summary>
+            If an error occurred during parsing, this property specifies the reason.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetByte(System.String)">
+            <summary>
+            Gets the value of a byte field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The byte value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetSByte(System.String)">
+            <summary>
+            Gets the value of a signed byte field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The sbyte value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetUInt16(System.String)">
+            <summary>
+            Gets the value of a 16-bit unsigned integer field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The ushort value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetInt16(System.String)">
+            <summary>
+            Gets the value of a 16-bit signed integer field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The short value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetUInt32(System.String)">
+            <summary>
+            Gets the value of a 32-bit unsigned integer field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The uint value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetInt32(System.String)">
+            <summary>
+            Gets the value of a 32-bit signed integer field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The int value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetUInt64(System.String)">
+            <summary>
+            Gets the value of a 64-bit unsigned integer field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The ulong value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetInt64(System.String)">
+            <summary>
+            Gets the value of a 64-bit signed integer field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The long value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetSingle(System.String)">
+            <summary>
+            Gets the value of a single-precision floating point field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The float value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetDouble(System.String)">
+            <summary>
+            Gets the value of a double-precision floating point field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The double value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetChar(System.String)">
+            <summary>
+            Gets the value of a character field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>The char value of the field.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetByteArray(System.String)">
+            <summary>
+            Gets the raw byte array of a field by name.
+            </summary>
+            <param name="name">The name of the field.</param>
+            <returns>A byte array containing the field's data.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.GetArray``1(System.String)">
+            <summary>
+            Gets an array of typed values for a field by name.
+            </summary>
+            <typeparam name="T">The type of elements in the array. Supported types are numeric types and char.</typeparam>
+            <param name="name">The name of the field.</param>
+            <returns>An array of type T containing the field's data.</returns>
+            <exception cref="T:System.InvalidOperationException">Thrown if the field is not an array.</exception>
+            <exception cref="T:System.NotSupportedException">Thrown if the type T is not supported.</exception>
+        </member>
+        <member name="M:MavLinkSharp.Frame.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:MavLinkSharp.Frame"/> class and sets the creation timestamp.
+            </summary>
+            <param name="messageName">For internal use. (Currently not used and can be ignored).</param>
+        </member>
+        <member name="M:MavLinkSharp.Frame.SetFields(System.Collections.Generic.IDictionary{System.String,System.Object})">
+            <summary>
+            Populates the frame's payload fields with the provided values.
+            </summary>
+            <param name="values">A dictionary of field names and their corresponding values.</param>
+        </member>
+        <member name="M:MavLinkSharp.Frame.TryWriteBytes(System.Span{System.Byte},System.Int32@)">
+            <summary>
+            Attempts to write the current frame into a destination byte span.
+            </summary>
+            <param name="destination">The span to write the MAVLink packet into.</param>
+            <param name="bytesWritten">When this method returns, contains the number of bytes written to the destination.</param>
+            <returns><c>true</c> if the packet was successfully written; otherwise, <c>false</c> (e.g., if the destination is too small).</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.ToBytes">
+            <summary>
+            Serializes the current frame into a MAVLink packet (byte array).
+            </summary>
+            <returns>A byte array containing the full MAVLink packet, including header, payload, and checksum.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.TryParse(System.Buffers.ReadOnlySequence{System.Byte},System.SequencePosition@,System.SequencePosition@)">
+            <summary>
+            Attempts to parse a MAVLink frame from a <see cref="T:System.Buffers.ReadOnlySequence`1"/> into this <see cref="T:MavLinkSharp.Frame"/> instance.
+            Useful for streaming scenarios using <see cref="T:System.IO.Pipelines.PipeReader"/>.
+            </summary>
+            <param name="sequence">The byte sequence to parse.</param>
+            <param name="consumed">When this method returns, contains the position of the first byte after the parsed frame (including any skipped junk bytes).</param>
+            <param name="examined">When this method returns, contains the position of the last byte examined during the parse attempt.</param>
+            <returns><c>true</c> if a valid MAVLink frame was successfully parsed; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:MavLinkSharp.Frame.TryParse(System.ReadOnlySpan{System.Byte})">
+            <summary>
+            Attempts to parse a MAVLink frame from a raw byte span into this <see cref="T:MavLinkSharp.Frame"/> instance.
+            It scans the span for a valid MAVLink 1 or MAVLink 2 start marker and processes the frame.
+            </summary>
+            <param name="packet">The byte span that may contain a MAVLink frame.</param>
+            <returns><c>true</c> if a valid MAVLink frame was successfully parsed; otherwise, <c>false</c>.</returns>
+            <remarks>
+            If parsing fails, the <see cref="P:MavLinkSharp.Frame.ErrorReason"/> property will be set to indicate the specific cause of the failure.
+            This method is optimized for zero-allocation reuse of the frame object.
+            </remarks>
+        </member>
+        <member name="T:MavLinkSharp.MavLink">
+            <summary>
+            The format and structure of a dialect file.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.MavLink.Includes">
+            <summary>
+            Used to specify any other XML files included in your dialect.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.MavLink.Version">
+            <summary>
+            The minor version number for the release, as included in the HEARTBEAT mavlink_version field.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.MavLink.Dialect">
+            <summary>
+            Unique number for your dialect.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.MavLink.Enums">
+            <summary>
+            Dialect-specific enumerations, used to define named values that may be used as options in
+            messages, commands, errors, states, or modes.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.MavLink.Messages">
+            <summary>
+            Dialect-specific messages.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.MavLink.ThrowIfNotInitialized">
+            <summary>
+            Throws an exception if the Default context has not been initialized.
+            </summary>
+            <exception cref="T:System.InvalidOperationException"></exception>
+        </member>
+        <member name="M:MavLinkSharp.MavLink.Initialize(MavLinkSharp.Enums.DialectType,System.UInt32[])">
+            <summary>
+            Initializes the global default context using the given dialect type.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.MavLink.Initialize(System.String,System.UInt32[])">
+            <summary>
+            Initializes the global default context using the given dialect path.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.MavLink.IncludeMessages(System.UInt32[])">
+            <summary>
+            Include message IDs for parsing in the default context.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.MavLink.ExcludeMessages(System.UInt32[])">
+            <summary>
+            Exclude message IDs from parsing in the default context.
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.MavLinkContext">
+            <summary>
+            Represents a MAVLink dialect context, holding message and enum metadata.
+            Use multiple contexts to handle different dialects simultaneously.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.MavLinkContext.Metadata">
+            <summary>
+            The message and enum metadata for this context.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.MavLinkContext.IsInitialized">
+            <summary>
+            Indicates whether this context has been initialized.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.MavLinkContext.Default">
+            <summary>
+            The global default context for backward compatibility.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.MavLinkContext.ThrowIfNotInitialized">
+            <summary>
+            Throws an exception if the context has not been initialized.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.MavLinkContext.Initialize(MavLinkSharp.Enums.DialectType,System.UInt32[])">
+            <summary>
+            Initializes the context using the given dialect type.
+            </summary>
+            <param name="dialectType">The type of the dialect to initialize.</param>
+            <param name="messageIds">Optional. A list of message IDs to include for parsing. If empty, all messages from the dialect are included.</param>
+        </member>
+        <member name="M:MavLinkSharp.MavLinkContext.Initialize(System.String,System.UInt32[])">
+            <summary>
+            Initializes the context using the given dialect path.
+            </summary>
+            <param name="dialectPath">The path to the main dialect file.</param>
+            <param name="messageIds">Optional. A list of message IDs to include for parsing. If empty, all messages from the dialect are included.</param>
+        </member>
+        <member name="M:MavLinkSharp.MavLinkContext.IncludeMessages(System.UInt32[])">
+            <summary>
+            Include specific message IDs for parsing in this context.
+            </summary>
+        </member>
+        <member name="M:MavLinkSharp.MavLinkContext.ExcludeMessages(System.UInt32[])">
+            <summary>
+            Exclude specific message IDs from parsing in this context.
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Message">
+            <summary>
+            Represents a message definition from a MAVLink XML dialect.
+            This class also serves as the main entry point for parsing the MAVLink protocol.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.Id">
+            <summary>
+            Unique index number of this message.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.Name">
+            <summary>
+            Human readable form for the message. It is used for naming helper functions in generated libraries, but is not sent over the wire.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.Wip">
+            <summary>
+            A tag indicating that the message is a "work in progress" (optional).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.Deprecated">
+            <summary>
+            A tag indicating that the message is deprecated (optional).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.Description">
+            <summary>
+            Human readable description of message, shown in user interfaces and in code comments. This should contain all information (and hyperlinks) to fully understand the message.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.Fields">
+            <summary>
+            Encodes one field of the message. The field value is its name/text string used in GUI documentation (but not sent over the wire). Every message must have at least one field.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.Extensions">
+            <summary>
+            This self-closing tag is used to indicate that subsequent fields apply to MAVLink 2 only.
+            </summary>
+            <remarks><![CDATA[The tag should be used for MAVLink 1 messages only (id < 256) that have been extended in MAVLink 2.]]></remarks>
+        </member>
+        <member name="P:MavLinkSharp.Message.PayloadLength">
+            <summary>
+            Payload length in bytes (base fields only).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.MaxPayloadLength">
+            <summary>
+            Maximum payload length in bytes (including extensions).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.OrderedBaseFields">
+            <summary>
+            The message base fields ordered according to the MAVLink spec.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.ExtendedFields">
+            <summary>
+            The message extended fields.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.OrderedFields">
+            <summary>
+            The message fields ordered according to the MAVLink spec.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.FieldsByName">
+            <summary>
+            A dictionary for fast lookup of fields by name.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.Included">
+            <summary>
+            Whether the message to be parsed.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Message.CrcExtra">
+            <summary>
+            The checksum of the XML structure for each message used to verify that the sender
+            and receiver have a shared understanding of the over-the-wire format of a
+            particular message. 
+            Format: "message_name [field1_type field1_name [field2_type field2_name [...]]]"
+            </summary>
+            <remarks>
+            Extension fields are not included in the CRC_EXTRA calculation.
+            See <seealso cref="M:MavLinkSharp.Message.SetCrcExtra"/> for more details.
+            </remarks>
+        </member>
+        <member name="M:MavLinkSharp.Message.Include">
+            <summary>
+            Include the message for parsing.
+            </summary>
+            <remarks>
+            The recommended way to filter messages is by using the static <see cref="M:MavLinkSharp.MavLink.IncludeMessages(System.UInt32[])"/> method.
+            </remarks>
+            <seealso cref="M:MavLinkSharp.MavLink.IncludeMessages(System.UInt32[])"/>
+        </member>
+        <member name="M:MavLinkSharp.Message.Exclude">
+            <summary>
+            Exclude the message from parsing.
+            </summary>
+            <remarks>
+            The recommended way to filter messages is by using the static <see cref="M:MavLinkSharp.MavLink.ExcludeMessages(System.UInt32[])"/> method.
+            </remarks>
+            <seealso cref="M:MavLinkSharp.MavLink.ExcludeMessages(System.UInt32[])"/>
+        </member>
+        <member name="T:MavLinkSharp.Metadata">
+            <summary>
+            Serves as a repository for MAVLink enumeration, command, and message definitions.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Metadata.Default">
+            <summary>
+            Gets the metadata from the global default context.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Metadata.Enums">
+            <summary>
+            Collection of enumerations defined in given dialects in the default context.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Metadata.Commands">
+            <summary>
+            Collection of entries defined in given dialects in the default context.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Metadata.Messages">
+            <summary>
+            Collection of messages defined in given dialects in the default context.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Metadata.EnumsDictionary">
+            <summary>
+            Instance collection of enumerations.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Metadata.CommandsDictionary">
+            <summary>
+            Instance collection of entries.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Metadata.MessagesDictionary">
+            <summary>
+            Instance collection of messages.
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Param">
+            <summary>
+            <![CDATA[Represents a <param> tag within a MAVLink <entry>, providing metadata for a command parameter.]]>
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.Index">
+            <summary>
+            The parameter number (1 - 7).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.Label">
+            <summary>
+            Display name to represent the parameter in a GCS or other UI. All words in label should be capitalized.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.Units">
+            <summary>
+            SI units for the value.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.Enum">
+            <summary>
+            Possible value from enumeration for the parameter (if applicable).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.DecimalPlaces">
+            <summary>
+            Decimal places to use if the parameter value is displayed.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.Increment">
+            <summary>
+            Allowed increments for the parameter value.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.MinValue">
+            <summary>
+            Minimum value for parameter.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.MaxValue">
+            <summary>
+            Maximum value for parameter.
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.Reserved">
+            <summary>
+            Whether the parameter is reserved for future use. If the attributes is not declared, then implicitly reserved="False".
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.Default">
+            <summary>
+            Default value for the parameter (primarily used for reserved parameters where the value is 0 or NaN).
+            </summary>
+        </member>
+        <member name="P:MavLinkSharp.Param.TagBody">
+            <summary>
+            Parameter description string (tag body).
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Protocol">
+            <summary>
+            Contains constants that define the structure of MAVLink protocol frames for different versions.
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Protocol.V1">
+            <summary>
+            Defines constants for the MAVLink 1 protocol structure.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.OffsetStartMarker">
+            <summary>
+            The offset for the start marker (STX).
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.OffsetPayloadLength">
+            <summary>
+            The offset for the payload length field.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.OffsetPacketSequence">
+            <summary>
+            The offset for the packet sequence number.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.OffsetSystemId">
+            <summary>
+            The offset for the system ID (vehicle).
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.OffsetComponentId">
+            <summary>
+            The offset for the component ID.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.OffsetMessageId">
+            <summary>
+            The offset for the message ID.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.OffsetPayload">
+            <summary>
+            The offset where the message payload begins.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.StartMarker">
+            <summary>
+            The start marker for a MAVLink 1 frame.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.HeaderLength">
+            <summary>
+            The length of the MAVLink 1 header.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.ChecksumLength">
+            <summary>
+            The length of the MAVLink 1 checksum.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.PacketLengthMin">
+            <summary>
+            The minimum possible length of a MAVLink 1 packet.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V1.PacketLengthMax">
+            <summary>
+            The maximum possible length of a MAVLink 1 packet.
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Protocol.V2">
+            <summary>
+            Defines constants for the MAVLink 2 protocol structure.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.OffsetStartMarker">
+            <summary>
+            The offset for the start marker (STX).
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.OffsetPayloadLength">
+            <summary>
+            The offset for the payload length field.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.OffsetIncompatibilityFlags">
+            <summary>
+            The offset for the incompatibility flags.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.OffsetCompatibilityFlags">
+            <summary>
+            The offset for the compatibility flags.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.OffsetPacketSequence">
+            <summary>
+            The offset for the packet sequence number.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.OffsetSystemId">
+            <summary>
+            The offset for the system ID (vehicle).
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.OffsetComponentId">
+            <summary>
+            The offset for the component ID.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.OffsetMessageId">
+            <summary>
+            The offset for the message ID (3 bytes).
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.OffsetPayload">
+            <summary>
+            The offset where the message payload begins.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.StartMarker">
+            <summary>
+            The start marker for a MAVLink 2 frame.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.HeaderLength">
+            <summary>
+            The length of the MAVLink 2 header.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.ChecksumLength">
+            <summary>
+            The length of the MAVLink 2 checksum.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.SignatureLength">
+            <summary>
+            The length of the MAVLink 2 signature (if used).
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.PacketLengthMin">
+            <summary>
+            The minimum possible length of a MAVLink 2 packet.
+            </summary>
+        </member>
+        <member name="F:MavLinkSharp.Protocol.V2.PacketLengthMax">
+            <summary>
+            The maximum possible length of a MAVLink 2 packet.
+            </summary>
+        </member>
+        <member name="T:MavLinkSharp.Wip">
+            <summary>
+            <![CDATA[Represents the self-closing <wip/> tag within a MAVLink message or enum definition.
+            This tag indicates that the item is a "work in progress" and may be subject to change.]]>
+            </summary>
+        </member>
+    </members>
+</doc>
